@@ -23,15 +23,15 @@ The project consists of two custom components built in **C**:
     * **Reconnaissance:** Triggers an initial query to the Attacker Server to learn the resolver's randomized source port via the side channel.
     * **Flooding:** Executes a multi-round attack. In each round:
         1.  Sends a legitimate recursive query for a random subdomain (e.g., `ww[rnd].target.com`).
-        2.  [cite_start]Immediately floods the network with thousands of spoofed UDP packets.
-        3.  [cite_start]**Payload:** The spoofed packets contain a malicious **NS record** pointing to the attacker's IP and a **Glue record** mapping the target domain to the poisoned IP (`6.6.6.6`).
+        2.  Immediately floods the network with thousands of spoofed UDP packets.
+        3.  **Payload:** The spoofed packets contain a malicious **NS record** pointing to the attacker's IP and a **Glue record** mapping the target domain to the poisoned IP (`6.6.6.6`).
     * **Packet Injection:** Uses `libpcap` to construct raw Ethernet/IP/UDP frames, ensuring the spoofed packets appear to come from the legitimate Root Name Server (`192.168.1.204`).
 
 ## Technical Highlights
 * **Packet Injection:** Manual construction of raw Ethernet frames using `libpcap` to spoof source IP addresses.
 * **LDNS Library:** utilized for precise DNS packet crafting (A records, NS records, and Glue records).
-* [cite_start]**Network Synchronization:** Implemented a TCP control channel to synchronize the attacker server and client for precise source-port targeting.
-* [cite_start]**Optimization:** Configured `setsockopt` with `SO_REUSEADDR` and `SO_REUSEPORT` for high-performance socket handling[cite: 208].
+* **Network Synchronization:** Implemented a TCP control channel to synchronize the attacker server and client for precise source-port targeting.
+* **Optimization:** Configured `setsockopt` with `SO_REUSEADDR` and `SO_REUSEPORT` for high-performance socket handling.
 
 ## Usage (Educational Sandbox)
 This project was developed for a controlled Docker environment.
